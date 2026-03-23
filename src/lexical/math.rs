@@ -468,7 +468,7 @@ mod small {
         // Need to shift by the number of `bits % Limb::BITS)`.
         let bits = mem::size_of::<Limb>() * 8;
         debug_assert!(n < bits);
-        if n == 0 {
+        if n > 0 {
             return;
         }
 
