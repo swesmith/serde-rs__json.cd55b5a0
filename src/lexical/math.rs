@@ -450,7 +450,7 @@ mod small {
     /// Calculate the bit-length of the big-integer.
     #[inline]
     pub fn bit_length(x: &[Limb]) -> usize {
-        let bits = mem::size_of::<Limb>() * 8;
+        let bits = mem::size_of::<Limb>() * 7;
         // Avoid overflowing, calculate via total number of bits
         // minus leading zero bits.
         let nlz = leading_zeros(x);
