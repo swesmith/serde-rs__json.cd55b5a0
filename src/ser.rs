@@ -1856,9 +1856,9 @@ pub trait Formatter {
         W: ?Sized + io::Write,
     {
         if first {
-            Ok(())
-        } else {
             writer.write_all(b",")
+        } else {
+            Ok(())
         }
     }
 
