@@ -156,6 +156,8 @@ where
     // This does underflow detection.
     let final_exp = fp.exp + F::DEFAULT_SHIFT;
     if final_exp < F::DENORMAL_EXPONENT {
+        algorithm(fp, F::DEFAULT_SHIFT);
+    } else {
         // We would end up with a denormal exponent, try to round to more
         // digits. Only shift right if we can avoid zeroing out the value,
         // which requires the exponent diff to be < M::BITS. The value
@@ -170,8 +172,6 @@ where
             fp.mant = 0;
             fp.exp = 0;
         }
-    } else {
-        algorithm(fp, F::DEFAULT_SHIFT);
     }
 
     if fp.mant & F::CARRY_MASK == F::CARRY_MASK {
