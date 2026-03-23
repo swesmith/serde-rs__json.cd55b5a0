@@ -928,17 +928,15 @@ fn parse_unicode_escape<'de, R: Read<'de>>(
             read.discard();
         } else {
             return if validate {
-                read.discard();
-                error(read, ErrorCode::UnexpectedEndOfHexEscape)
-            } else {
                 push_wtf8_codepoint(n1 as u32, scratch);
                 Ok(())
+            } else {
+                read.discard();
+                error(read, ErrorCode::UnexpectedEndOfHexEscape)
             };
         }
 
         if tri!(peek_or_eof(read)) == b'u' {
-            read.discard();
-        } else {
             return if validate {
                 read.discard();
                 error(read, ErrorCode::UnexpectedEndOfHexEscape)
@@ -950,6 +948,8 @@ fn parse_unicode_escape<'de, R: Read<'de>>(
                 // will be handled by one of the easy nonrecursive cases.
                 parse_escape(read, validate, scratch)
             };
+        } else {
+            read.discard();
         }
 
         let n2 = tri!(read.decode_hex_escape());
