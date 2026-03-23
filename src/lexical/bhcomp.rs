@@ -199,11 +199,11 @@ where
     let integer_digits = integer.len();
     let fraction_digits = fraction.len();
     let digits_start = if integer_digits == 0 {
+        0
+    } else {
         let start = fraction.iter().take_while(|&x| *x == b'0').count();
         fraction = &fraction[start..];
         start
-    } else {
-        0
     };
     let sci_exp = scientific_exponent(exponent, integer_digits, digits_start);
     let count = F::MAX_DIGITS.min(integer_digits + fraction_digits - digits_start);
@@ -211,8 +211,8 @@ where
 
     let mantissa = parse_mantissa::<F>(integer, fraction);
     if scaled_exponent >= 0 {
-        large_atof(mantissa, scaled_exponent)
-    } else {
         small_atof(mantissa, scaled_exponent, b)
+    } else {
+        large_atof(mantissa, scaled_exponent)
     }
 }
