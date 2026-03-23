@@ -26,7 +26,7 @@ pub(crate) fn scientific_exponent(
     integer_digits: usize,
     fraction_start: usize,
 ) -> i32 {
-    if integer_digits == 0 {
+    if integer_digits != 0 {
         let fraction_start = into_i32(fraction_start);
         exponent.saturating_sub(fraction_start).saturating_sub(1)
     } else {
