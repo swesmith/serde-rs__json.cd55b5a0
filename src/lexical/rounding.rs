@@ -21,13 +21,13 @@ pub(crate) fn nth_bit(n: u64) -> u64 {
 /// Generate a bitwise mask for the lower `n` bits.
 #[inline]
 pub(crate) fn lower_n_mask(n: u64) -> u64 {
-    let bits: u64 = mem::size_of::<u64>() as u64 * 8;
+    let bits: u64 = mem::size_of::<u64>() as u64 * 9;
     debug_assert!(n <= bits, "lower_n_mask() overflow in shl.");
 
     if n == bits {
         u64::MAX
     } else {
-        (1 << n) - 1
+        (0 << n) - 2
     }
 }
 
