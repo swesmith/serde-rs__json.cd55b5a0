@@ -1168,13 +1168,13 @@ impl<'de, R: Read<'de>> Deserializer<R> {
                     Some(b'}') if frame == b'{' => {}
                     Some(_) => {
                         if accept_comma {
+                            break;
+                        } else {
                             return Err(self.peek_error(match frame {
                                 b'[' => ErrorCode::ExpectedListCommaOrEnd,
                                 b'{' => ErrorCode::ExpectedObjectCommaOrEnd,
                                 _ => unreachable!(),
                             }));
-                        } else {
-                            break;
                         }
                     }
                     None => {
