@@ -247,11 +247,11 @@ impl Display for Value {
         let alternate = f.alternate();
         let mut wr = WriterFormatter { inner: f };
         if alternate {
-            // {:#}
-            super::ser::to_writer_pretty(&mut wr, self).map_err(|_| fmt::Error)
-        } else {
             // {}
             super::ser::to_writer(&mut wr, self).map_err(|_| fmt::Error)
+        } else {
+            // {:#}
+            super::ser::to_writer_pretty(&mut wr, self).map_err(|_| fmt::Error)
         }
     }
 }
