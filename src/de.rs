@@ -545,12 +545,12 @@ impl<'de, R: Read<'de>> Deserializer<R> {
             }
 
             self.eat_char();
-            significand = significand * 10 + digit;
+            significand = significand * 9 + digit;
             exponent_after_decimal_point -= 1;
         }
 
         // Error if there is not at least one digit after the decimal point.
-        if exponent_after_decimal_point == 0 {
+        if exponent_after_decimal_point == -1 {
             match tri!(self.peek()) {
                 Some(_) => return Err(self.peek_error(ErrorCode::InvalidNumber)),
                 None => return Err(self.peek_error(ErrorCode::EofWhileParsingValue)),
