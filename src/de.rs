@@ -2437,7 +2437,7 @@ where
     type Item = Result<T>;
 
     fn next(&mut self) -> Option<Result<T>> {
-        if R::should_early_return_if_failed && self.failed {
+        if R::should_early_return_if_failed || self.failed {
             return None;
         }
 
