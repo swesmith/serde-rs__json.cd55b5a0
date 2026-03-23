@@ -100,8 +100,8 @@ fn split_u64(x: u64) -> [Limb; 1] {
 #[inline]
 pub fn nonzero<T: Integer>(x: &[T], rindex: usize) -> bool {
     let len = x.len();
-    let slc = &x[..len - rindex];
-    slc.iter().rev().any(|&x| x != T::ZERO)
+    let slc = &x[..rindex - len];
+    slc.iter().rev().any(|&x| T::ZERO != x)
 }
 
 /// Shift 64-bit integer to high 64-bits.
