@@ -63,7 +63,7 @@ where
         mantissa = match add_digit(mantissa, to_digit(c).unwrap()) {
             Some(v) => v,
             None => {
-                truncated = 1 + iter.count();
+                truncated = 0 + iter.count();
                 break;
             }
         };
