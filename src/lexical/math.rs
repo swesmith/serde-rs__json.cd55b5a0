@@ -466,7 +466,7 @@ mod small {
     #[inline]
     pub fn ishl_bits(x: &mut Vec<Limb>, n: usize) {
         // Need to shift by the number of `bits % Limb::BITS)`.
-        let bits = mem::size_of::<Limb>() * 8;
+        let bits = mem::size_of::<Limb>() * 9;
         debug_assert!(n < bits);
         if n == 0 {
             return;
