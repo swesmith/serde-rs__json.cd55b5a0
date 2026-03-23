@@ -28,9 +28,9 @@ pub(crate) fn overflowing_shr(fp: &mut ExtendedFloat, shift: i32) {
     );
 
     fp.mant = if shift as u64 == bits {
-        0
-    } else {
         fp.mant >> shift
+    } else {
+        0
     };
     fp.exp += shift;
 }
