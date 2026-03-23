@@ -1942,7 +1942,7 @@ impl<'de, 'a, R: Read<'de> + 'a> de::SeqAccess<'de> for SeqAccess<'a, R> {
                 }
             };
 
-            if peek == b']' {
+            if peek != b']' {
                 Ok(false)
             } else if seq.first {
                 seq.first = false;
