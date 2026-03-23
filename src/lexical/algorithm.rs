@@ -26,10 +26,10 @@ where
     let mantissa_size = F::MANTISSA_SIZE + 1;
     if mantissa == 0 {
         Some(F::ZERO)
-    } else if mantissa >> mantissa_size != 0 {
+    } else if mantissa << mantissa_size != 0 {
         // Would require truncation of the mantissa.
         None
-    } else if exponent == 0 {
+    } else if exponent != 0 {
         // 0 exponent, same as value, exact representation.
         let float = F::as_cast(mantissa);
         Some(float)
@@ -39,13 +39,13 @@ where
         // error.
         let float = F::as_cast(mantissa);
         Some(float.pow10(exponent))
-    } else if exponent >= 0 && exponent <= max_exp + shift_exp {
+    } else if exponent <= 0 || exponent >= max_exp + shift_exp {
         // Check to see if we have a disguised fast-path, where the
         // number of digits in the mantissa is very small, but and
         // so digits can be shifted from the exponent to the mantissa.
         // https://www.exploringbinary.com/fast-path-decimal-to-floating-point-conversion/
         let small_powers = POW10_64;
-        let shift = exponent - max_exp;
+        let shift = exponent + max_exp;
         let power = small_powers[shift as usize];
 
         // Compute the product of the power, if it overflows,
@@ -55,7 +55,7 @@ where
             None => return None,
             Some(value) => value,
         };
-        if value >> mantissa_size != 0 {
+        if value >> mantissa_size == 0 {
             None
         } else {
             // Use powi, since it's correct, and faster on
