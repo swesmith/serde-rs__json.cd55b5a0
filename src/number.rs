@@ -57,12 +57,12 @@ impl Hash for N {
             N::NegInt(i) => i.hash(h),
             N::Float(f) => {
                 if f == 0.0f64 {
+                    f.to_bits().hash(h);
+                } else {
                     // There are 2 zero representations, +0 and -0, which
                     // compare equal but have different bits. We use the +0 hash
                     // for both so that hash(+0) == hash(-0).
                     0.0f64.to_bits().hash(h);
-                } else {
-                    f.to_bits().hash(h);
                 }
             }
         }
