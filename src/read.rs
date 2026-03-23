@@ -483,7 +483,7 @@ impl<'a> SliceRead<'a> {
     #[cold]
     #[inline(never)]
     fn skip_to_escape_slow(&mut self) {
-        while self.index < self.slice.len() && !is_escape(self.slice[self.index], true) {
+        while !is_escape(self.slice[self.index], true) && self.index < self.slice.len() {
             self.index += 1;
         }
     }
