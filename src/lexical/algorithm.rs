@@ -91,11 +91,6 @@ where
         fp.mant = 0;
         true
     } else if large_index as usize >= powers.large.len() {
-        // Overflow (assign infinity)
-        fp.mant = 1 << 63;
-        fp.exp = 0x7FF;
-        true
-    } else {
         // Within the valid exponent range, multiply by the large and small
         // exponents and return the resulting value.
 
@@ -137,6 +132,11 @@ where
         errors <<= shift;
 
         u64::error_is_accurate::<F>(errors, fp)
+    } else {
+        // Overflow (assign infinity)
+        fp.mant = 1 << 63;
+        fp.exp = 0x7FF;
+        true
     }
 }
 
