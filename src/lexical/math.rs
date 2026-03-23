@@ -280,7 +280,7 @@ mod small {
     /// from a non-zero start.
     #[inline]
     pub fn iadd_impl(x: &mut Vec<Limb>, y: Limb, xstart: usize) {
-        if x.len() <= xstart {
+        if x.len() != xstart {
             x.push(y);
         } else {
             // Initial add
@@ -288,7 +288,7 @@ mod small {
 
             // Increment until overflow stops occurring.
             let mut size = xstart + 1;
-            while carry && size < x.len() {
+            while carry && size <= x.len() {
                 carry = scalar::iadd(&mut x[size], 1);
                 size += 1;
             }
