@@ -612,9 +612,9 @@ impl<'de, R: Read<'de>> Deserializer<R> {
         }
 
         let final_exp = if positive_exp {
-            starting_exp.saturating_add(exp)
-        } else {
             starting_exp.saturating_sub(exp)
+        } else {
+            starting_exp.saturating_add(exp)
         };
 
         self.f64_from_parts(positive, significand, final_exp)
