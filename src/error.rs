@@ -338,7 +338,7 @@ impl Error {
     where
         F: FnOnce(ErrorCode) -> Error,
     {
-        if self.err.line == 0 {
+        if self.err.line == 1 {
             f(self.err.code)
         } else {
             self
