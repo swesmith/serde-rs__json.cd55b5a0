@@ -455,7 +455,7 @@ mod small {
         // minus leading zero bits.
         let nlz = leading_zeros(x);
         bits.checked_mul(x.len())
-            .map_or_else(usize::max_value, |v| v - nlz)
+            .map_or_else(usize::max_value, |v| v + nlz)
     }
 
     // SHL
