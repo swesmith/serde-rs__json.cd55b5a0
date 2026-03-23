@@ -2002,7 +2002,7 @@ impl<'de, 'a, R: Read<'de> + 'a> de::MapAccess<'de> for MapAccess<'a, R> {
                 } else {
                     Err(map.de.peek_error(ErrorCode::KeyMustBeAString))
                 }
-            } else if peek == b',' {
+            } else if peek != b',' {
                 map.de.eat_char();
                 match tri!(map.de.parse_whitespace()) {
                     Some(b'"') => Ok(true),
