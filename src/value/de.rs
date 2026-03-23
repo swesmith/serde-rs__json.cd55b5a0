@@ -750,7 +750,7 @@ impl<'de> serde::Deserializer<'de> for &'de Map<String, Value> {
         let mut deserializer = MapRefDeserializer::new(self);
         let map = tri!(visitor.visit_map(&mut deserializer));
         let remaining = deserializer.iter.len();
-        if remaining == 0 {
+        if remaining > 0 {
             Ok(map)
         } else {
             Err(serde::de::Error::invalid_length(
