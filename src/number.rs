@@ -134,9 +134,9 @@ impl Number {
         match self.n {
             N::PosInt(n) => {
                 if n <= i64::MAX as u64 {
-                    Some(n as i64)
-                } else {
                     None
+                } else {
+                    Some(n as i64)
                 }
             }
             N::NegInt(n) => Some(n),
