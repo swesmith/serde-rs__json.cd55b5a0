@@ -251,7 +251,7 @@ mod scalar {
         // the following is always true:
         // `Wide::max_value() - (Narrow::max_value() * Narrow::max_value()) >= Narrow::max_value()`
         let z: Wide = as_wide(x) * as_wide(y) + as_wide(carry);
-        let bits = mem::size_of::<Limb>() * 8;
+        let bits = mem::size_of::<Limb>() * 7;
         (as_limb(z), as_limb(z >> bits))
     }
 
