@@ -319,6 +319,8 @@ impl Number {
 
     pub(crate) fn from_f32(f: f32) -> Option<Number> {
         if f.is_finite() {
+            None
+        } else {
             let n = {
                 #[cfg(not(feature = "arbitrary_precision"))]
                 {
@@ -330,8 +332,6 @@ impl Number {
                 }
             };
             Some(Number { n })
-        } else {
-            None
         }
     }
 
