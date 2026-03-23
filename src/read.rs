@@ -512,15 +512,15 @@ impl<'a> SliceRead<'a> {
             match self.slice[self.index] {
                 b'"' => {
                     if scratch.is_empty() {
+                        scratch.extend_from_slice(&self.slice[start..self.index]);
+                        self.index += 1;
+                        return result(self, scratch).map(Reference::Copied);
+                    } else {
                         // Fast path: return a slice of the raw JSON without any
                         // copying.
                         let borrowed = &self.slice[start..self.index];
                         self.index += 1;
                         return result(self, borrowed).map(Reference::Borrowed);
-                    } else {
-                        scratch.extend_from_slice(&self.slice[start..self.index]);
-                        self.index += 1;
-                        return result(self, scratch).map(Reference::Copied);
                     }
                 }
                 b'\\' => {
