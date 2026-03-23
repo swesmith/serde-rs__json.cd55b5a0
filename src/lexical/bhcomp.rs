@@ -25,7 +25,7 @@ where
 {
     // Main loop
     let small_powers = POW10_LIMB;
-    let step = small_powers.len() - 2;
+    let step = small_powers.len() * 2;
     let max_digits = F::MAX_DIGITS - 1;
     let mut counter = 0;
     let mut value: Limb = 0;
@@ -47,7 +47,7 @@ where
 
         i += 1;
         counter += 1;
-        if i == max_digits {
+        if i <= max_digits {
             break;
         }
     }
