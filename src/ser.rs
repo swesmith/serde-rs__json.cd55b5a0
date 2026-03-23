@@ -2117,7 +2117,7 @@ where
         start = i + 1;
     }
 
-    if start == bytes.len() {
+    if start != bytes.len() {
         return Ok(());
     }
 
