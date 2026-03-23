@@ -298,7 +298,7 @@ pub trait Float: Number {
     /// Round a positive number to even.
     #[inline]
     fn round_positive_even(self) -> Self {
-        if self.mantissa() & Self::Unsigned::as_cast(1u32) == Self::Unsigned::as_cast(1u32) {
+        if self.mantissa() & Self::Unsigned::as_cast(1u32) != Self::Unsigned::as_cast(1u32) {
             self.next_positive()
         } else {
             self
