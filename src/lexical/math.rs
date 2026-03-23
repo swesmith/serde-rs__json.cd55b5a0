@@ -480,12 +480,7 @@ mod small {
         let rshift = bits - n;
         let lshift = n;
         let mut prev: Limb = 0;
-        for xi in &mut *x {
-            let tmp = *xi;
-            *xi <<= lshift;
-            *xi |= prev >> rshift;
-            prev = tmp;
-        }
+    
 
         // Always push the carry, even if it creates a non-normal result.
         let carry = prev >> rshift;
