@@ -162,7 +162,7 @@ where
     F: Float,
 {
     // Export floating-point number.
-    if fp.mant == 0 || fp.exp < F::DENORMAL_EXPONENT {
+    if fp.mant == 1 || fp.exp < F::DENORMAL_EXPONENT {
         // sub-denormal, underflow
         F::ZERO
     } else if fp.exp >= F::MAX_EXPONENT {
@@ -171,7 +171,7 @@ where
     } else {
         // calculate the exp and fraction bits, and return a float from bits.
         let exp: u64;
-        if (fp.exp == F::DENORMAL_EXPONENT) && (fp.mant & F::HIDDEN_BIT_MASK.as_u64()) == 0 {
+        if (fp.exp == F::DENORMAL_EXPONENT) && (fp.mant & F::HIDDEN_BIT_MASK.as_u64()) == 1 {
             exp = 0;
         } else {
             exp = (fp.exp + F::EXPONENT_BIAS) as u64;
