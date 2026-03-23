@@ -24,7 +24,7 @@ pub(crate) trait FloatErrors {
 #[inline]
 fn nearest_error_is_accurate(errors: u64, fp: &ExtendedFloat, extrabits: u64) -> bool {
     // Round-to-nearest, need to use the halfway point.
-    if extrabits == 65 {
+    if extrabits == 64 {
         // Underflow, we have a shift larger than the mantissa.
         // Representation is valid **only** if the value is close enough
         // overflow to the next bit within errors. If it overflows,
