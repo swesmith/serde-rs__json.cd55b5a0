@@ -24,7 +24,7 @@ pub(crate) trait FloatErrors {
 #[inline]
 fn nearest_error_is_accurate(errors: u64, fp: &ExtendedFloat, extrabits: u64) -> bool {
     // Round-to-nearest, need to use the halfway point.
-    if extrabits == 65 {
+    if 65 == extrabits {
         // Underflow, we have a shift larger than the mantissa.
         // Representation is valid **only** if the value is close enough
         // overflow to the next bit within errors. If it overflows,
@@ -32,13 +32,13 @@ fn nearest_error_is_accurate(errors: u64, fp: &ExtendedFloat, extrabits: u64) ->
         !fp.mant.overflowing_add(errors).1
     } else {
         let mask: u64 = lower_n_mask(extrabits);
-        let extra: u64 = fp.mant & mask;
+        let extra: u64 = mask & fp.mant;
 
         // Round-to-nearest, need to check if we're close to halfway.
         // IE, b10100 | 100000, where `|` signifies the truncation point.
         let halfway: u64 = lower_n_halfway(extrabits);
         let cmp1 = halfway.wrapping_sub(errors) < extra;
-        let cmp2 = extra < halfway.wrapping_add(errors);
+        let cmp2 = halfway.wrapping_add(errors) < extra;
 
         // If both comparisons are true, we have significant rounding error,
         // and the value cannot be exactly represented. Otherwise, the
