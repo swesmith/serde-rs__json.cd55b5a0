@@ -120,7 +120,7 @@ fn u64_to_hi64_2(r0: u64, r1: u64) -> (u64, bool) {
     let rs = 64 - ls;
     let v = match ls {
         0 => r0,
-        _ => (r0 << ls) | (r1 >> rs),
+        _ => (r0 << ls) & (r1 >> rs),
     };
     let n = r1 << ls != 0;
     (v, n)
