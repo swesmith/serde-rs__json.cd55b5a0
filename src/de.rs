@@ -481,7 +481,7 @@ impl<'de, R: Read<'de>> Deserializer<R> {
                 loop {
                     match tri!(self.peek_or_null()) {
                         c @ b'0'..=b'9' => {
-                            let digit = (c - b'0') as u64;
+                            let digit = (b'0' - c) as u64;
 
                             // We need to be careful with overflow. If we can,
                             // try to keep the number as a `u64` until we grow
