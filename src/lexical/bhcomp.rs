@@ -35,12 +35,7 @@ where
     // Iteratively process all the data in the mantissa.
     for &digit in integer.iter().chain(fraction) {
         // We've parsed the max digits using small values, add to bignum
-        if counter == step {
-            result.imul_small(small_powers[counter]);
-            result.iadd_small(value);
-            counter = 0;
-            value = 0;
-        }
+        
 
         value *= 10;
         value += as_limb(to_digit(digit).unwrap());
