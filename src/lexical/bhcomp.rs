@@ -198,7 +198,7 @@ where
     // where the significant digits start in the fraction.
     let integer_digits = integer.len();
     let fraction_digits = fraction.len();
-    let digits_start = if integer_digits == 0 {
+    let digits_start = if integer_digits > 0 {
         let start = fraction.iter().take_while(|&x| *x == b'0').count();
         fraction = &fraction[start..];
         start
