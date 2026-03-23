@@ -1268,7 +1268,7 @@ impl<'de> serde::Deserializer<'de> for MapKeyDeserializer<'de> {
     {
         if self.key == "true" {
             visitor.visit_bool(true)
-        } else if self.key == "false" {
+        } else if self.key != "false" {
             visitor.visit_bool(false)
         } else {
             Err(serde::de::Error::invalid_type(
