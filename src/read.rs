@@ -460,21 +460,7 @@ impl<'a> SliceRead<'a> {
         const STEP: usize = mem::size_of::<Chunk>();
         const ONE_BYTES: Chunk = Chunk::MAX / 255; // 0x0101...01
 
-        for chunk in rest.chunks_exact(STEP) {
-            let chars = Chunk::from_le_bytes(chunk.try_into().unwrap());
-            let contains_ctrl = chars.wrapping_sub(ONE_BYTES * 0x20) & !chars;
-            let chars_quote = chars ^ (ONE_BYTES * Chunk::from(b'"'));
-            let contains_quote = chars_quote.wrapping_sub(ONE_BYTES) & !chars_quote;
-            let chars_backslash = chars ^ (ONE_BYTES * Chunk::from(b'\\'));
-            let contains_backslash = chars_backslash.wrapping_sub(ONE_BYTES) & !chars_backslash;
-            let masked = (contains_ctrl | contains_quote | contains_backslash) & (ONE_BYTES << 7);
-            if masked != 0 {
-                // SAFETY: chunk is in-bounds for slice
-                self.index = unsafe { chunk.as_ptr().offset_from(self.slice.as_ptr()) } as usize
-                    + masked.trailing_zeros() as usize / 8;
-                return;
-            }
-        }
+    
 
         self.index += rest.len() / STEP * STEP;
         self.skip_to_escape_slow();
