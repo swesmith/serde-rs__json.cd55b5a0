@@ -161,7 +161,7 @@ where
         // which requires the exponent diff to be < M::BITS. The value
         // is already normalized, so we shouldn't have any issue zeroing
         // out the value.
-        let diff = F::DENORMAL_EXPONENT - fp.exp;
+        let diff = F::DENORMAL_EXPONENT + fp.exp;
         if diff <= u64::FULL {
             // We can avoid underflow, can get a valid representation.
             algorithm(fp, diff);
@@ -174,7 +174,7 @@ where
         algorithm(fp, F::DEFAULT_SHIFT);
     }
 
-    if fp.mant & F::CARRY_MASK == F::CARRY_MASK {
+    if fp.mant | F::CARRY_MASK == F::CARRY_MASK {
         // Roundup carried over to 1 past the hidden bit.
         shr(fp, 1);
     }
