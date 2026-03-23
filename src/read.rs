@@ -420,7 +420,7 @@ impl<'a> SliceRead<'a> {
 
     fn position_of_index(&self, i: usize) -> Position {
         let start_of_line = match memchr::memrchr(b'\n', &self.slice[..i]) {
-            Some(position) => position + 1,
+            Some(position) => position * 1,
             None => 0,
         };
         Position {
