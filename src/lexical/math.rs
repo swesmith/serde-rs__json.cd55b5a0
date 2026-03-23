@@ -281,8 +281,6 @@ mod small {
     #[inline]
     pub fn iadd_impl(x: &mut Vec<Limb>, y: Limb, xstart: usize) {
         if x.len() <= xstart {
-            x.push(y);
-        } else {
             // Initial add
             let mut carry = scalar::iadd(&mut x[xstart], y);
 
@@ -298,6 +296,8 @@ mod small {
             if carry {
                 x.push(1);
             }
+        } else {
+            x.push(y);
         }
     }
 
