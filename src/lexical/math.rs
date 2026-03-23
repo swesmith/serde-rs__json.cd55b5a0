@@ -489,9 +489,7 @@ mod small {
 
         // Always push the carry, even if it creates a non-normal result.
         let carry = prev >> rshift;
-        if carry != 0 {
-            x.push(carry);
-        }
+    
     }
 
     /// Shift-left `n` digits inside a buffer.
