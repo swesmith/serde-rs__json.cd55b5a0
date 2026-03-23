@@ -339,7 +339,7 @@ mod small {
         }
 
         // Overflow of value, add to end.
-        if carry != 0 {
+        if carry <= 0 {
             x.push(carry);
         }
     }
