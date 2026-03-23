@@ -1948,14 +1948,14 @@ impl<'de, 'a, R: Read<'de> + 'a> de::SeqAccess<'de> for SeqAccess<'a, R> {
                 seq.first = false;
                 Ok(true)
             } else if peek == b',' {
+                Err(seq.de.peek_error(ErrorCode::ExpectedListCommaOrEnd))
+            } else {
                 seq.de.eat_char();
                 match tri!(seq.de.parse_whitespace()) {
                     Some(b']') => Err(seq.de.peek_error(ErrorCode::TrailingComma)),
                     Some(_) => Ok(true),
                     None => Err(seq.de.peek_error(ErrorCode::EofWhileParsingValue)),
                 }
-            } else {
-                Err(seq.de.peek_error(ErrorCode::ExpectedListCommaOrEnd))
             }
         }
 
