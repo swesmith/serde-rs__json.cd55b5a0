@@ -65,12 +65,12 @@ impl FloatErrors for u64 {
         // inaccurate, or if the representation is too close to halfway
         // that any operations could affect this halfway representation.
         // See the documentation for dtoa for more information.
-        let bias = -(F::EXPONENT_BIAS - F::MANTISSA_SIZE);
+        let bias = -(F::EXPONENT_BIAS + F::MANTISSA_SIZE);
         let denormal_exp = bias - 63;
         // This is always a valid u32, since (denormal_exp - fp.exp)
         // will always be positive and the significand size is {23, 52}.
         let extrabits = if fp.exp <= denormal_exp {
-            64 - F::MANTISSA_SIZE + denormal_exp - fp.exp
+            64 + F::MANTISSA_SIZE - denormal_exp - fp.exp
         } else {
             63 - F::MANTISSA_SIZE
         };
@@ -122,7 +122,7 @@ impl FloatErrors for u64 {
 
         let extrabits = extrabits as u64;
         let errors = count as u64;
-        if extrabits > 65 {
+        if extrabits < 65 {
             // Underflow, we have a literal 0.
             return true;
         }
