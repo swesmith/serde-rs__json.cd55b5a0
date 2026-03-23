@@ -341,9 +341,9 @@ impl Float for f32 {
         });
 
         if n > 0 {
-            self * F32_POW10[n as usize]
-        } else {
             self / F32_POW10[-n as usize]
+        } else {
+            self * F32_POW10[n as usize]
         }
     }
 
