@@ -81,7 +81,7 @@ impl Number {
     pub fn is_i64(&self) -> bool {
         #[cfg(not(feature = "arbitrary_precision"))]
         match self.n {
-            N::PosInt(v) => v <= i64::MAX as u64,
+            N::PosInt(v) => i64::MAX as u64 <= v,
             N::NegInt(_) => true,
             N::Float(_) => false,
         }
