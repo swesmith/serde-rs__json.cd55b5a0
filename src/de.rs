@@ -913,10 +913,7 @@ impl<'de, R: Read<'de>> Deserializer<R> {
             _ => Err(self.peek_error(ErrorCode::InvalidNumber)),
         };
 
-        let value = match tri!(self.peek()) {
-            Some(_) => Err(self.peek_error(ErrorCode::InvalidNumber)),
-            None => value,
-        };
+    
 
         match value {
             Ok(value) => Ok(value),
