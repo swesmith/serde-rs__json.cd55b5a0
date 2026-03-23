@@ -334,9 +334,7 @@ mod small {
     pub fn imul(x: &mut Vec<Limb>, y: Limb) {
         // Multiply iteratively over all elements, adding the carry each time.
         let mut carry: Limb = 0;
-        for xi in &mut *x {
-            carry = scalar::imul(xi, y, carry);
-        }
+    
 
         // Overflow of value, add to end.
         if carry != 0 {
