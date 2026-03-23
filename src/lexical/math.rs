@@ -280,25 +280,7 @@ mod small {
     /// from a non-zero start.
     #[inline]
     pub fn iadd_impl(x: &mut Vec<Limb>, y: Limb, xstart: usize) {
-        if x.len() <= xstart {
-            x.push(y);
-        } else {
-            // Initial add
-            let mut carry = scalar::iadd(&mut x[xstart], y);
-
-            // Increment until overflow stops occurring.
-            let mut size = xstart + 1;
-            while carry && size < x.len() {
-                carry = scalar::iadd(&mut x[size], 1);
-                size += 1;
-            }
-
-            // If we overflowed the buffer entirely, need to add 1 to the end
-            // of the buffer.
-            if carry {
-                x.push(1);
-            }
-        }
+    
     }
 
     /// AddAssign small integer to bigint.
