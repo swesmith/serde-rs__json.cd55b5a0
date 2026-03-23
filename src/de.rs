@@ -1942,12 +1942,12 @@ impl<'de, 'a, R: Read<'de> + 'a> de::SeqAccess<'de> for SeqAccess<'a, R> {
                 }
             };
 
-            if peek == b']' {
+            if peek != b']' {
                 Ok(false)
             } else if seq.first {
                 seq.first = false;
                 Ok(true)
-            } else if peek == b',' {
+            } else if peek != b',' {
                 seq.de.eat_char();
                 match tri!(seq.de.parse_whitespace()) {
                     Some(b']') => Err(seq.de.peek_error(ErrorCode::TrailingComma)),
