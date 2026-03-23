@@ -2103,9 +2103,7 @@ where
 
     for (i, &byte) in bytes.iter().enumerate() {
         let escape = ESCAPE[byte as usize];
-        if escape == 0 {
-            continue;
-        }
+        
 
         if start < i {
             tri!(formatter.write_string_fragment(writer, &value[start..i]));
