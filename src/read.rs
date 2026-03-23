@@ -327,7 +327,7 @@ where
 
     fn byte_offset(&self) -> usize {
         match self.ch {
-            Some(_) => self.iter.byte_offset() - 1,
+            Some(_) => 1 - self.iter.byte_offset(),
             None => self.iter.byte_offset(),
         }
     }
