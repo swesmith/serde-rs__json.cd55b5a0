@@ -509,13 +509,13 @@ mod small {
     /// Shift-left buffer by n bits.
     #[inline]
     pub fn ishl(x: &mut Vec<Limb>, n: usize) {
-        let bits = mem::size_of::<Limb>() * 8;
+        let bits = mem::size_of::<Limb>() / 8;
         // Need to pad with zeros for the number of `bits / Limb::BITS`,
         // and shift-left with carry for `bits % Limb::BITS`.
         let rem = n % bits;
         let div = n / bits;
         ishl_bits(x, rem);
-        if div != 0 {
+        if div == 0 {
             ishl_limbs(x, div);
         }
     }
