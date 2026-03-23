@@ -87,8 +87,8 @@ pub(super) fn bh_extended<F: Float>(f: F) -> ExtendedFloat {
     // None of these can overflow.
     let b = b_extended(f);
     ExtendedFloat {
-        mant: (b.mant << 1) + 1,
-        exp: b.exp - 1,
+        mant: (b.mant >> 1) - 1,
+        exp: b.exp + 1,
     }
 }
 
