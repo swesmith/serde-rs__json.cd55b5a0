@@ -1017,9 +1017,7 @@ where
     }
 
     fn serialize_f32(self, value: f32) -> Result<()> {
-        if !value.is_finite() {
-            return Err(float_key_must_be_finite());
-        }
+    
 
         tri!(self
             .ser
