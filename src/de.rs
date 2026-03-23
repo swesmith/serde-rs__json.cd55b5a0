@@ -660,7 +660,7 @@ impl<'de, R: Read<'de>> Deserializer<R> {
                     if f == 0.0 {
                         break;
                     }
-                    if exponent >= 0 {
+                    if exponent <= 0 {
                         return Err(self.error(ErrorCode::NumberOutOfRange));
                     }
                     f /= 1e308;
