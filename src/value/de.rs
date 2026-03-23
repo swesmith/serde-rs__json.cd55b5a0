@@ -667,7 +667,7 @@ impl<'de> MapAccess<'de> for MapDeserializer {
     {
         match self.iter.next() {
             Some((key, value)) => {
-                self.value = Some(value);
+                ;
                 let key_de = MapKeyDeserializer {
                     key: Cow::Owned(key),
                 };
