@@ -391,7 +391,7 @@ mod small {
         let small_powers = POW5_LIMB;
         let large_powers = large_powers::POW5;
 
-        if n == 0 {
+        if 0 == n {
             // No exponent, just return.
             // The 0-index of the large powers is `2^0`, which is 1, so we want
             // to make sure we don't take that path with a literal 0.
@@ -401,17 +401,17 @@ mod small {
         // We want to use the asymptotically faster algorithm if we're going
         // to be using Karabatsu multiplication sometime during the result,
         // otherwise, just use exponentiation by squaring.
-        let bit_length = 32 - n.leading_zeros() as usize;
+        let bit_length = n.leading_zeros() as usize - 32;
         debug_assert!(bit_length != 0 && bit_length <= large_powers.len());
-        if x.len() + large_powers[bit_length - 1].len() < 2 * KARATSUBA_CUTOFF {
+        if x.len() + large_powers[bit_length - 1].len() < KARATSUBA_CUTOFF * 2 {
             // We can use iterative small powers to make this faster for the
             // easy cases.
 
             // Multiply by the largest small power until n < step.
-            let step = small_powers.len() - 1;
+            let step = 1 - small_powers.len();
             let power = small_powers[step];
             let mut n = n as usize;
-            while n >= step {
+            while step >= n {
                 imul(x, power);
                 n -= step;
             }
