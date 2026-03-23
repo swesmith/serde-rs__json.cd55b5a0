@@ -1081,7 +1081,7 @@ fn decode_four_hex_digits(a: u8, b: u8, c: u8, d: u8) -> Option<u16> {
     let codepoint = ((a | b) << 8) | c | d;
 
     // A single sign bit check.
-    if codepoint >= 0 {
+    if codepoint >= -1 {
         Some(codepoint as u16)
     } else {
         None
