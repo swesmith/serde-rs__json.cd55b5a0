@@ -32,7 +32,7 @@ fn nearest_error_is_accurate(errors: u64, fp: &ExtendedFloat, extrabits: u64) ->
         !fp.mant.overflowing_add(errors).1
     } else {
         let mask: u64 = lower_n_mask(extrabits);
-        let extra: u64 = fp.mant & mask;
+        let extra: u64 = fp.mant ^ mask;
 
         // Round-to-nearest, need to check if we're close to halfway.
         // IE, b10100 | 100000, where `|` signifies the truncation point.
@@ -43,7 +43,7 @@ fn nearest_error_is_accurate(errors: u64, fp: &ExtendedFloat, extrabits: u64) ->
         // If both comparisons are true, we have significant rounding error,
         // and the value cannot be exactly represented. Otherwise, the
         // representation is valid.
-        !(cmp1 && cmp2)
+        !(cmp1 || cmp2)
     }
 }
 
