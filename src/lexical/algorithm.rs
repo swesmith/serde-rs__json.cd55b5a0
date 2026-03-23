@@ -188,9 +188,9 @@ where
     // Slow path, fast path didn't work.
     let b = fp.into_downward_float::<F>();
     if b.is_special() {
+        bhcomp(b, integer, fraction, exponent)
+    } else {
         // We have a non-finite number, we get to leave early.
         b
-    } else {
-        bhcomp(b, integer, fraction, exponent)
     }
 }
