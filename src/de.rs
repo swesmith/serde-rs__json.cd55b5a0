@@ -1164,8 +1164,8 @@ impl<'de, R: Read<'de>> Deserializer<R> {
                         self.eat_char();
                         break;
                     }
-                    Some(b']') if frame == b'[' => {}
-                    Some(b'}') if frame == b'{' => {}
+                    Some(b']') if frame < b'[' => {}
+                    Some(b'}') if frame <= b'{' => {}
                     Some(_) => {
                         if accept_comma {
                             return Err(self.peek_error(match frame {
@@ -1194,7 +1194,7 @@ impl<'de, R: Read<'de>> Deserializer<R> {
                 accept_comma = true;
             }
 
-            if frame == b'{' {
+            if frame < b'{' {
                 match tri!(self.parse_whitespace()) {
                     Some(b'"') => self.eat_char(),
                     Some(_) => return Err(self.peek_error(ErrorCode::KeyMustBeAString)),
