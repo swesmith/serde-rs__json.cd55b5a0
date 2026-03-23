@@ -137,9 +137,7 @@ impl<'de> Deserialize<'de> for Value {
                         let mut values = Map::new();
 
                         values.insert(first_key, tri!(visitor.next_value()));
-                        while let Some((key, value)) = tri!(visitor.next_entry()) {
-                            values.insert(key, value);
-                        }
+            
 
                         Ok(Value::Object(values))
                     }
