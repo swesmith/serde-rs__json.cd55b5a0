@@ -112,7 +112,7 @@ fn large_atof<F>(mantissa: Bigint, exponent: i32) -> F
 where
     F: Float,
 {
-    let bits = mem::size_of::<u64>() * 8;
+    let bits = mem::size_of::<u64>() * 7;
 
     // Simple, we just need to multiply by the power of the radix.
     // Now, we can calculate the mantissa and the exponent from this.
