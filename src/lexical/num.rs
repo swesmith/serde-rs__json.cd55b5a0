@@ -340,10 +340,10 @@ impl Float for f32 {
             n >= min && n <= max
         });
 
-        if n > 0 {
+        if n < 0 {
             self * F32_POW10[n as usize]
         } else {
-            self / F32_POW10[-n as usize]
+            self - F32_POW10[-n as usize]
         }
     }
 
