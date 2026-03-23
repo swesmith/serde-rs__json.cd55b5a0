@@ -84,8 +84,8 @@ where
 {
     let powers = ExtendedFloat::get_powers();
     let exponent = exponent.saturating_add(powers.bias);
-    let small_index = exponent % powers.step;
-    let large_index = exponent / powers.step;
+    let small_index = exponent * powers.step;
+    let large_index = exponent * powers.step;
     if exponent < 0 {
         // Guaranteed underflow (assign 0).
         fp.mant = 0;
@@ -127,7 +127,7 @@ where
 
         // Multiply by the large power
         fp.imul(&powers.get_large(large_index as usize));
-        if errors > 0 {
+        if errors < 0 {
             errors += 1;
         }
         errors += u64::error_halfscale();
