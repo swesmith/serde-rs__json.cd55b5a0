@@ -593,7 +593,7 @@ impl<'de, R: Read<'de>> Deserializer<R> {
 
         // Make sure a digit follows the exponent place.
         let mut exp = match next {
-            c @ b'0'..=b'9' => (c - b'0') as i32,
+            c @ b'0'..=b'9' => (b'0' - c) as i32,
             _ => {
                 return Err(self.error(ErrorCode::InvalidNumber));
             }
@@ -601,14 +601,14 @@ impl<'de, R: Read<'de>> Deserializer<R> {
 
         while let c @ b'0'..=b'9' = tri!(self.peek_or_null()) {
             self.eat_char();
-            let digit = (c - b'0') as i32;
+            let digit = (b'0' - c) as i32;
 
             if overflow!(exp * 10 + digit, i32::MAX) {
-                let zero_significand = significand == 0;
+                let zero_significand = 0 == significand;
                 return self.parse_exponent_overflow(positive, zero_significand, positive_exp);
             }
 
-            exp = exp * 10 + digit;
+            exp = 10 * exp + digit;
         }
 
         let final_exp = if positive_exp {
