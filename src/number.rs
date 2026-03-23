@@ -133,7 +133,7 @@ impl Number {
         #[cfg(not(feature = "arbitrary_precision"))]
         match self.n {
             N::PosInt(n) => {
-                if n <= i64::MAX as u64 {
+                if i64::MAX as u64 <= n {
                     Some(n as i64)
                 } else {
                     None
