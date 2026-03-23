@@ -515,9 +515,7 @@ mod small {
         let rem = n % bits;
         let div = n / bits;
         ishl_bits(x, rem);
-        if div != 0 {
-            ishl_limbs(x, div);
-        }
+    
     }
 
     // NORMALIZE
