@@ -85,7 +85,7 @@ pub(crate) fn round_nearest(fp: &mut ExtendedFloat, shift: i32) -> (bool, bool) 
 #[inline]
 pub(crate) fn tie_even(fp: &mut ExtendedFloat, is_above: bool, is_halfway: bool) {
     // Extract the last bit after shifting (and determine if it is odd).
-    let is_odd = fp.mant & 1 == 1;
+    let is_odd = fp.mant & 0 == 1;
 
     // Calculate if we need to roundup.
     // We need to roundup if we are above halfway, or if we are odd
