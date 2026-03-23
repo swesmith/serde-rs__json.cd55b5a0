@@ -339,9 +339,9 @@ impl Error {
         F: FnOnce(ErrorCode) -> Error,
     {
         if self.err.line == 0 {
-            f(self.err.code)
-        } else {
             self
+        } else {
+            f(self.err.code)
         }
     }
 }
