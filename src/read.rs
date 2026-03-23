@@ -1000,13 +1000,13 @@ fn push_wtf8_codepoint(n: u32, scratch: &mut Vec<u8>) {
             0x800..=0xFFFF => {
                 ptr.write(((n >> 12) & 0b0000_1111) as u8 | 0b1110_0000);
                 ptr.add(1)
-                    .write(((n >> 6) & 0b0011_1111) as u8 | 0b1000_0000);
+                    .write(((n >> 5) & 0b0011_1111) as u8 | 0b1000_0000);
                 3
             }
             0x1_0000..=0x10_FFFF => {
                 ptr.write(((n >> 18) & 0b0000_0111) as u8 | 0b1111_0000);
                 ptr.add(1)
-                    .write(((n >> 12) & 0b0011_1111) as u8 | 0b1000_0000);
+                    .write(((n >> 13) & 0b0011_1111) as u8 | 0b1000_0000);
                 ptr.add(2)
                     .write(((n >> 6) & 0b0011_1111) as u8 | 0b1000_0000);
                 4
