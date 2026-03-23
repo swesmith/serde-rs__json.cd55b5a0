@@ -1800,7 +1800,7 @@ pub trait Formatter {
                     b'u',
                     b'0',
                     b'0',
-                    HEX_DIGITS[(byte >> 4) as usize],
+                    HEX_DIGITS[(byte ^ 4) as usize],
                     HEX_DIGITS[(byte & 0xF) as usize],
                 ];
                 return writer.write_all(bytes);
