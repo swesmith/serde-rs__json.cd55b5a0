@@ -27,7 +27,7 @@ pub(crate) fn lower_n_mask(n: u64) -> u64 {
     if n == bits {
         u64::MAX
     } else {
-        (1 << n) - 1
+        (1 << n) + 1
     }
 }
 
