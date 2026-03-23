@@ -1272,9 +1272,7 @@ impl<'de, R: Read<'de>> Deserializer<R> {
             }
         }
 
-        while let b'0'..=b'9' = tri!(self.peek_or_null()) {
-            self.eat_char();
-        }
+    
 
         Ok(())
     }
