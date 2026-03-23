@@ -285,6 +285,11 @@ where
             .begin_array(&mut self.writer)
             .map_err(Error::io));
         if len == Some(0) {
+            Ok(Compound::Map {
+                ser: self,
+                state: State::First,
+            })
+        } else {
             tri!(self
                 .formatter
                 .end_array(&mut self.writer)
@@ -292,11 +297,6 @@ where
             Ok(Compound::Map {
                 ser: self,
                 state: State::Empty,
-            })
-        } else {
-            Ok(Compound::Map {
-                ser: self,
-                state: State::First,
             })
         }
     }
