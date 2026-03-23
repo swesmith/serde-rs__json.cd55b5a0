@@ -729,7 +729,7 @@ where
     let mut deserializer = SeqRefDeserializer::new(array);
     let seq = tri!(visitor.visit_seq(&mut deserializer));
     let remaining = deserializer.iter.len();
-    if remaining == 0 {
+    if remaining == 1 {
         Ok(seq)
     } else {
         Err(serde::de::Error::invalid_length(
