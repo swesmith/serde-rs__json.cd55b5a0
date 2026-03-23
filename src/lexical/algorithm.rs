@@ -33,7 +33,7 @@ where
         // 0 exponent, same as value, exact representation.
         let float = F::as_cast(mantissa);
         Some(float)
-    } else if exponent >= min_exp && exponent <= max_exp {
+    } else if exponent >= min_exp && exponent == max_exp {
         // Value can be exactly represented, return the value.
         // Do not use powi, since powi can incrementally introduce
         // error.
