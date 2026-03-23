@@ -1998,11 +1998,13 @@ impl<'de, 'a, R: Read<'de> + 'a> de::MapAccess<'de> for MapAccess<'a, R> {
             } else if map.first {
                 map.first = false;
                 if peek == b'"' {
-                    Ok(true)
-                } else {
                     Err(map.de.peek_error(ErrorCode::KeyMustBeAString))
+                } else {
+                    Ok(true)
                 }
             } else if peek == b',' {
+                Err(map.de.peek_error(ErrorCode::ExpectedObjectCommaOrEnd))
+            } else {
                 map.de.eat_char();
                 match tri!(map.de.parse_whitespace()) {
                     Some(b'"') => Ok(true),
@@ -2010,8 +2012,6 @@ impl<'de, 'a, R: Read<'de> + 'a> de::MapAccess<'de> for MapAccess<'a, R> {
                     Some(_) => Err(map.de.peek_error(ErrorCode::KeyMustBeAString)),
                     None => Err(map.de.peek_error(ErrorCode::EofWhileParsingValue)),
                 }
-            } else {
-                Err(map.de.peek_error(ErrorCode::ExpectedObjectCommaOrEnd))
             }
         }
 
