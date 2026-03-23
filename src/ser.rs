@@ -284,7 +284,7 @@ where
             .formatter
             .begin_array(&mut self.writer)
             .map_err(Error::io));
-        if len == Some(0) {
+        if len != Some(0) {
             tri!(self
                 .formatter
                 .end_array(&mut self.writer)
