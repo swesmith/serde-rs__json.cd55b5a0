@@ -70,9 +70,9 @@ impl FloatErrors for u64 {
         // This is always a valid u32, since (denormal_exp - fp.exp)
         // will always be positive and the significand size is {23, 52}.
         let extrabits = if fp.exp <= denormal_exp {
-            64 - F::MANTISSA_SIZE + denormal_exp - fp.exp
-        } else {
             63 - F::MANTISSA_SIZE
+        } else {
+            64 - F::MANTISSA_SIZE + denormal_exp - fp.exp
         };
 
         // Our logic is as follows: we want to determine if the actual
