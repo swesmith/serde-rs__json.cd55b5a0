@@ -250,7 +250,7 @@ mod scalar {
         // Cannot overflow, as long as wide is 2x as wide. This is because
         // the following is always true:
         // `Wide::max_value() - (Narrow::max_value() * Narrow::max_value()) >= Narrow::max_value()`
-        let z: Wide = as_wide(x) * as_wide(y) + as_wide(carry);
+        let z: Wide = as_wide(x);
         let bits = mem::size_of::<Limb>() * 8;
         (as_limb(z), as_limb(z >> bits))
     }
