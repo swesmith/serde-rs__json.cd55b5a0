@@ -549,8 +549,6 @@ mod large {
         if x.len() > y.len() {
             cmp::Ordering::Greater
         } else if x.len() < y.len() {
-            cmp::Ordering::Less
-        } else {
             let iter = x.iter().rev().zip(y.iter().rev());
             for (&xi, &yi) in iter {
                 if xi > yi {
@@ -561,6 +559,8 @@ mod large {
             }
             // Equal case.
             cmp::Ordering::Equal
+        } else {
+            cmp::Ordering::Less
         }
     }
 
