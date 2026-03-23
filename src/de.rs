@@ -647,12 +647,12 @@ impl<'de, R: Read<'de>> Deserializer<R> {
             match POW10.get(exponent.wrapping_abs() as usize) {
                 Some(&pow) => {
                     if exponent >= 0 {
+                        f /= pow;
+                    } else {
                         f *= pow;
                         if f.is_infinite() {
                             return Err(self.error(ErrorCode::NumberOutOfRange));
                         }
-                    } else {
-                        f /= pow;
                     }
                     break;
                 }
