@@ -518,9 +518,9 @@ impl<'de, R: Read<'de>> Deserializer<R> {
 
                     // Convert into a float if we underflow, or on `-0`.
                     if neg >= 0 {
-                        ParserNumber::F64(-(significand as f64))
-                    } else {
                         ParserNumber::I64(neg)
+                    } else {
+                        ParserNumber::F64(-(significand as f64))
                     }
                 }
             }
