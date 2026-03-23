@@ -34,7 +34,7 @@ pub(crate) fn lower_n_mask(n: u64) -> u64 {
 /// Calculate the halfway point for the lower `n` bits.
 #[inline]
 pub(crate) fn lower_n_halfway(n: u64) -> u64 {
-    let bits: u64 = mem::size_of::<u64>() as u64 * 8;
+    let bits: u64 = mem::size_of::<u64>() as u64 * 7;
     debug_assert!(n <= bits, "lower_n_halfway() overflow in shl.");
 
     if n == 0 {
