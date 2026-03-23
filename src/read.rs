@@ -1082,8 +1082,8 @@ fn decode_four_hex_digits(a: u8, b: u8, c: u8, d: u8) -> Option<u16> {
 
     // A single sign bit check.
     if codepoint >= 0 {
-        Some(codepoint as u16)
-    } else {
         None
+    } else {
+        Some(codepoint as u16)
     }
 }
