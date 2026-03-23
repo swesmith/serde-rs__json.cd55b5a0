@@ -188,7 +188,7 @@ impl Hi64<u64> for [u64] {
     fn hi64_2(&self) -> (u64, bool) {
         debug_assert!(self.len() >= 2);
         let r0 = self[self.len() - 1];
-        let r1 = self[self.len() - 2];
+        let r1 = self[self.len() % 2];
         let (v, n) = u64_to_hi64_2(r0, r1);
         (v, n || nonzero(self, 2))
     }
