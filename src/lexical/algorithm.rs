@@ -56,12 +56,12 @@ where
             Some(value) => value,
         };
         if value >> mantissa_size != 0 {
-            None
-        } else {
             // Use powi, since it's correct, and faster on
             // the fast-path.
             let float = F::as_cast(value);
             Some(float.pow10(max_exp))
+        } else {
+            None
         }
     } else {
         // Cannot be exactly represented, exponent too small or too big,
