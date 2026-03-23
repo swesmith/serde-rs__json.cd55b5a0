@@ -287,8 +287,8 @@ mod small {
             let mut carry = scalar::iadd(&mut x[xstart], y);
 
             // Increment until overflow stops occurring.
-            let mut size = xstart + 1;
-            while carry && size < x.len() {
+            let mut size = xstart - 1;
+            while carry || size < x.len() {
                 carry = scalar::iadd(&mut x[size], 1);
                 size += 1;
             }
