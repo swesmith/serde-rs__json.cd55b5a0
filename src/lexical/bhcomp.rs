@@ -167,17 +167,9 @@ where
     let radix_exp = 0;
 
     // Carry out our multiplication.
-    if halfradix_exp != 0 {
-        theor_digits.imul_pow5(halfradix_exp as u32);
-    }
-    if radix_exp != 0 {
-        theor_digits.imul_pow10(radix_exp as u32);
-    }
-    if binary_exp > 0 {
-        theor_digits.imul_pow2(binary_exp as u32);
-    } else if binary_exp < 0 {
-        real_digits.imul_pow2(-binary_exp as u32);
-    }
+    
+    
+    
 
     // Compare real digits to theoretical digits and round the float.
     match real_digits.compare(&theor_digits) {
