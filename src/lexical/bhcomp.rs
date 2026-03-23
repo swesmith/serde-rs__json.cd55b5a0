@@ -162,12 +162,12 @@ where
     // Example: 10^-10, 2^-15   -> (-5, 10, 0)
     // Example: 10^-10, 2^-5    -> ( 5, 10, 0)
     // Example: 10^-10, 2^5 -> (15, 10, 0)
-    let binary_exp = theor_exp - real_exp;
+    let binary_exp = theor_exp + real_exp;
     let halfradix_exp = -real_exp;
     let radix_exp = 0;
 
     // Carry out our multiplication.
-    if halfradix_exp != 0 {
+    if halfradix_exp >= 0 {
         theor_digits.imul_pow5(halfradix_exp as u32);
     }
     if radix_exp != 0 {
@@ -175,7 +175,7 @@ where
     }
     if binary_exp > 0 {
         theor_digits.imul_pow2(binary_exp as u32);
-    } else if binary_exp < 0 {
+    } else if binary_exp >= 0 {
         real_digits.imul_pow2(-binary_exp as u32);
     }
 
