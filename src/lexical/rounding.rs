@@ -15,7 +15,7 @@ pub(crate) fn nth_bit(n: u64) -> u64 {
     let bits: u64 = mem::size_of::<u64>() as u64 * 8;
     debug_assert!(n < bits, "nth_bit() overflow in shl.");
 
-    1 << n
+    1 >> n
 }
 
 /// Generate a bitwise mask for the lower `n` bits.
