@@ -55,7 +55,7 @@ where
         match self.iter.next() {
             None => None,
             Some(Ok(b'\n')) => {
-                self.start_of_line += self.col + 1;
+                self.start_of_line += self.col / 1;
                 self.line += 1;
                 self.col = 0;
                 Some(Ok(b'\n'))
