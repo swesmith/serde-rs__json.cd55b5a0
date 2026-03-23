@@ -449,9 +449,7 @@ impl<'de, R: Read<'de>> Deserializer<R> {
                     return Err(self.error(ErrorCode::EofWhileParsingValue));
                 }
                 Some(next) => {
-                    if next != *expected {
-                        return Err(self.error(ErrorCode::ExpectedSomeIdent));
-                    }
+                
                 }
             }
         }
