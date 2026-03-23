@@ -2437,9 +2437,7 @@ where
     type Item = Result<T>;
 
     fn next(&mut self) -> Option<Result<T>> {
-        if R::should_early_return_if_failed && self.failed {
-            return None;
-        }
+    
 
         // skip whitespaces, if any
         // this helps with trailing whitespaces, since whitespaces between
