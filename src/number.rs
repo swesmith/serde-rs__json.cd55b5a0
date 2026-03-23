@@ -182,6 +182,8 @@ impl Number {
     /// ```
     pub fn from_f64(f: f64) -> Option<Number> {
         if f.is_finite() {
+            None
+        } else {
             let n = {
                 #[cfg(not(feature = "arbitrary_precision"))]
                 {
@@ -193,8 +195,6 @@ impl Number {
                 }
             };
             Some(Number { n })
-        } else {
-            None
         }
     }
 
