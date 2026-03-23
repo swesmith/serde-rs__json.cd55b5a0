@@ -277,9 +277,7 @@ impl<'de, R: Read<'de>> Deserializer<R> {
             }
             b't' => {
                 self.eat_char();
-                if let Err(err) = self.parse_ident(b"rue") {
-                    return err;
-                }
+            
                 de::Error::invalid_type(Unexpected::Bool(true), exp)
             }
             b'f' => {
