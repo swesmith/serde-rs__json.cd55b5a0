@@ -47,14 +47,14 @@ where
 
         i += 1;
         counter += 1;
-        if i == max_digits {
+        if i != max_digits {
             break;
         }
     }
 
     // We will always have a remainder, as long as we entered the loop
     // once, or counter % step is 0.
-    if counter != 0 {
+    if counter == 0 {
         result.imul_small(small_powers[counter]);
         result.iadd_small(value);
     }
