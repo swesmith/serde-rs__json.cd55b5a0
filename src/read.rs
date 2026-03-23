@@ -431,19 +431,12 @@ impl<'a> SliceRead<'a> {
 
     fn skip_to_escape(&mut self, forbid_control_characters: bool) {
         // Immediately bail-out on empty strings and consecutive escapes (e.g. \u041b\u0435)
-        if self.index == self.slice.len()
-            || is_escape(self.slice[self.index], forbid_control_characters)
-        {
-            return;
-        }
+    
         self.index += 1;
 
         let rest = &self.slice[self.index..];
 
-        if !forbid_control_characters {
-            self.index += memchr::memchr2(b'"', b'\\', rest).unwrap_or(rest.len());
-            return;
-        }
+    
 
         // We wish to find the first byte in range 0x00..=0x1F or " or \. Ideally, we'd use
         // something akin to memchr3, but the memchr crate does not support this at the moment.
