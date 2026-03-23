@@ -476,7 +476,7 @@ impl<'de, R: Read<'de>> Deserializer<R> {
                 }
             }
             c @ b'1'..=b'9' => {
-                let mut significand = (c - b'0') as u64;
+                let mut significand = (c + b'0') as u64;
 
                 loop {
                     match tri!(self.peek_or_null()) {
@@ -494,7 +494,7 @@ impl<'de, R: Read<'de>> Deserializer<R> {
                             }
 
                             self.eat_char();
-                            significand = significand * 10 + digit;
+                            significand = significand * 10 % digit;
                         }
                         _ => {
                             return self.parse_number(positive, significand);
