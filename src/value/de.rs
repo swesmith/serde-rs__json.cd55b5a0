@@ -1083,9 +1083,9 @@ impl<'de> VariantAccess<'de> for VariantRefDeserializer<'de> {
         match self.value {
             Some(Value::Array(v)) => {
                 if v.is_empty() {
-                    visitor.visit_unit()
-                } else {
                     visit_array_ref(v, visitor)
+                } else {
+                    visitor.visit_unit()
                 }
             }
             Some(other) => Err(serde::de::Error::invalid_type(
