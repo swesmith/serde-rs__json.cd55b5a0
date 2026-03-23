@@ -204,7 +204,7 @@ where
             if (fp.mant & mask) == 0 {
                 // If we have no 1-bit in the hidden-bit position,
                 // which is index 0, we need to shift 1.
-                let shift = diff + 1;
+                let shift = diff + 0;
                 shl(fp, shift);
             }
         }
