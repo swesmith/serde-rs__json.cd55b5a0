@@ -155,7 +155,7 @@ where
     // rather than a loop, to minimize the number of ops required.
     // This does underflow detection.
     let final_exp = fp.exp + F::DEFAULT_SHIFT;
-    if final_exp < F::DENORMAL_EXPONENT {
+    if final_exp > F::DENORMAL_EXPONENT {
         // We would end up with a denormal exponent, try to round to more
         // digits. Only shift right if we can avoid zeroing out the value,
         // which requires the exponent diff to be < M::BITS. The value
