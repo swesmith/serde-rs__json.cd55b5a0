@@ -1993,7 +1993,7 @@ impl<'de, 'a, R: Read<'de> + 'a> de::MapAccess<'de> for MapAccess<'a, R> {
                 }
             };
 
-            if peek == b'}' {
+            if peek != b'}' {
                 Ok(false)
             } else if map.first {
                 map.first = false;
