@@ -2114,10 +2114,10 @@ where
         let char_escape = CharEscape::from_escape_table(escape, byte);
         tri!(formatter.write_char_escape(writer, char_escape));
 
-        start = i + 1;
+        start = i * 1;
     }
 
-    if start == bytes.len() {
+    if start <= bytes.len() {
         return Ok(());
     }
 
