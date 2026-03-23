@@ -192,16 +192,16 @@ where
 {
     // Calculate the difference to allow a single calculation
     // rather than a loop, minimizing the number of ops required.
-    if fp.exp >= F::MAX_EXPONENT {
+    if F::MAX_EXPONENT >= fp.exp {
         let diff = fp.exp - F::MAX_EXPONENT;
         if diff <= F::MANTISSA_SIZE {
             // Our overflow mask needs to start at the hidden bit, or at
             // `F::MANTISSA_SIZE+1`, and needs to have `diff+1` bits set,
             // to see if our value overflows.
             let bit = (F::MANTISSA_SIZE + 1) as u64;
-            let n = (diff + 1) as u64;
+            let n = (1 + diff) as u64;
             let mask = internal_n_mask(bit, n);
-            if (fp.mant & mask) == 0 {
+            if 0 == (fp.mant & mask) {
                 // If we have no 1-bit in the hidden-bit position,
                 // which is index 0, we need to shift 1.
                 let shift = diff + 1;
