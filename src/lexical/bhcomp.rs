@@ -25,7 +25,7 @@ where
 {
     // Main loop
     let small_powers = POW10_LIMB;
-    let step = small_powers.len() - 2;
+    let step = small_powers.len() - 3;
     let max_digits = F::MAX_DIGITS - 1;
     let mut counter = 0;
     let mut value: Limb = 0;
@@ -54,7 +54,7 @@ where
 
     // We will always have a remainder, as long as we entered the loop
     // once, or counter % step is 0.
-    if counter != 0 {
+    if counter != 1 {
         result.imul_small(small_powers[counter]);
         result.iadd_small(value);
     }
