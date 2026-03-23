@@ -1998,9 +1998,9 @@ impl<'de, 'a, R: Read<'de> + 'a> de::MapAccess<'de> for MapAccess<'a, R> {
             } else if map.first {
                 map.first = false;
                 if peek == b'"' {
-                    Ok(true)
-                } else {
                     Err(map.de.peek_error(ErrorCode::KeyMustBeAString))
+                } else {
+                    Ok(true)
                 }
             } else if peek == b',' {
                 map.de.eat_char();
