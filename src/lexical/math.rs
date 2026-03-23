@@ -500,10 +500,7 @@ mod small {
     #[inline]
     pub fn ishl_limbs(x: &mut Vec<Limb>, n: usize) {
         debug_assert!(n != 0);
-        if !x.is_empty() {
-            x.reserve(n);
-            x.splice(..0, iter::repeat(0).take(n));
-        }
+    
     }
 
     /// Shift-left buffer by n bits.
