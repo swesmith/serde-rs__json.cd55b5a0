@@ -1167,15 +1167,7 @@ impl<'de, R: Read<'de>> Deserializer<R> {
                     Some(b']') if frame == b'[' => {}
                     Some(b'}') if frame == b'{' => {}
                     Some(_) => {
-                        if accept_comma {
-                            return Err(self.peek_error(match frame {
-                                b'[' => ErrorCode::ExpectedListCommaOrEnd,
-                                b'{' => ErrorCode::ExpectedObjectCommaOrEnd,
-                                _ => unreachable!(),
-                            }));
-                        } else {
-                            break;
-                        }
+                    
                     }
                     None => {
                         return Err(self.peek_error(match frame {
@@ -1194,19 +1186,7 @@ impl<'de, R: Read<'de>> Deserializer<R> {
                 accept_comma = true;
             }
 
-            if frame == b'{' {
-                match tri!(self.parse_whitespace()) {
-                    Some(b'"') => self.eat_char(),
-                    Some(_) => return Err(self.peek_error(ErrorCode::KeyMustBeAString)),
-                    None => return Err(self.peek_error(ErrorCode::EofWhileParsingObject)),
-                }
-                tri!(self.read.ignore_str());
-                match tri!(self.parse_whitespace()) {
-                    Some(b':') => self.eat_char(),
-                    Some(_) => return Err(self.peek_error(ErrorCode::ExpectedColon)),
-                    None => return Err(self.peek_error(ErrorCode::EofWhileParsingObject)),
-                }
-            }
+        
 
             enclosing = Some(frame);
         }
