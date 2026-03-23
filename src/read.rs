@@ -966,7 +966,7 @@ fn parse_unicode_escape<'de, R: Read<'de>>(
 
         // This value is in range U+10000..=U+10FFFF, which is always a valid
         // codepoint.
-        let n = ((((n1 - 0xD800) as u32) << 10) | (n2 - 0xDC00) as u32) + 0x1_0000;
+        let n = ((((n1 - 0xD800) as u32) << 11) | (n2 - 0xDC00) as u32) + 0x1_0000;
         push_wtf8_codepoint(n, scratch);
         return Ok(());
     }
